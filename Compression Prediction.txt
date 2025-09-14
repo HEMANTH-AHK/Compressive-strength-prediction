@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<process version="9.10.0">
+  <context>
+    <input/>
+    <output/>
+    <macros/>
+  </context>
+  <operatorChain>
+    <!-- Retrieve Dataset -->
+    <operator activated="true" class="retrieve" compatibility="9.10.0" expanded="true" name="Retrieve Dataset">
+      <parameter key="repository_entry" value="local_repository/lightweight_concrete_dataset_500"/>
+    </operator>
+
+    <!-- Cross Validation - Linear Regression -->
+    <operator activated="true" class="cross_validation" compatibility="9.10.0" expanded="true" name="Cross Validation (Linear Regression)">
+      <operatorChain name="Training">
+        <operator activated="true" class="linear_regression" compatibility="9.10.0" expanded="true" name="Linear Regression"/>
+      </operatorChain>
+      <operatorChain name="Testing">
+        <operator activated="true" class="apply_model" compatibility="9.10.0" expanded="true" name="Apply Model (LR)">
+          <list key="application_parameters"/>
+        </operator>
+        <operator activated="true" class="performance_regression" compatibility="9.10.0" expanded="true" name="Performance (LR)"/>
+      </operatorChain>
+    </operator>
+
+    <!-- Cross Validation - Random Forest -->
+    <operator activated="true" class="cross_validation" compatibility="9.10.0" expanded="true" name="Cross Validation (Random Forest)">
+      <operatorChain name="Training">
+        <operator activated="true" class="random_forest" compatibility="9.10.0" expanded="true" name="Random Forest"/>
+      </operatorChain>
+      <operatorChain name="Testing">
+        <operator activated="true" class="apply_model" compatibility="9.10.0" expanded="true" name="Apply Model (RF)">
+          <list key="application_parameters"/>
+        </operator>
+        <operator activated="true" class="performance_regression" compatibility="9.10.0" expanded="true" name="Performance (RF)"/>
+      </operatorChain>
+    </operator>
+
+    <!-- Cross Validation - Neural Net -->
+    <operator activated="true" class="cross_validation" compatibility="9.10.0" expanded="true" name="Cross Validation (Neural Net)">
+      <operatorChain name="Training">
+        <operator activated="true" class="neural_net" compatibility="9.10.0" expanded="true" name="Neural Net"/>
+      </operatorChain>
+      <operatorChain name="Testing">
+        <operator activated="true" class="apply_model" compatibility="9.10.0" expanded="true" name="Apply Model (NN)">
+          <list key="application_parameters"/>
+        </operator>
+        <operator activated="true" class="performance_regression" compatibility="9.10.0" expanded="true" name="Performance (NN)"/>
+      </operatorChain>
+    </operator>
+
+    <!-- Cross Validation - Gradient Boosted Trees -->
+    <operator activated="true" class="cross_validation" compatibility="9.10.0" expanded="true" name="Cross Validation (GBT)">
+      <operatorChain name="Training">
+        <operator activated="true" class="gradient_boosted_trees" compatibility="9.10.0" expanded="true" name="Gradient Boosted Trees"/>
+      </operatorChain>
+      <operatorChain name="Testing">
+        <operator activated="true" class="apply_model" compatibility="9.10.0" expanded="true" name="Apply Model (GBT)">
+          <list key="application_parameters"/>
+        </operator>
+        <operator activated="true" class="performance_regression" compatibility="9.10.0" expanded="true" name="Performance (GBT)"/>
+      </operatorChain>
+    </operator>
+  </operatorChain>
+</process>
